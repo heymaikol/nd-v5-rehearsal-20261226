@@ -1,0 +1,15 @@
+name: Synthetic CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions: {}
+jobs:
+  synthetic-ci:
+    name: synthetic-ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check synthetic fixture
+        shell: bash
+        run: test $((1 + 1)) -eq 2
